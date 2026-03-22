@@ -1,10 +1,23 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import "./index.css"
+import MainLayout from "./components/MainLayout"
+import HomePage from "./pages/HomePage"
 
-const App = () => {
+// ✅ QueryClient instance banaya
+const queryClient = new QueryClient()
+
+function App() {
   return (
-    <>
-    <h1 className="text-3xl font-bold underline text-blue-600">Hello Tailwind!</h1>
-    </>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<MainLayout />}>
+            <Route index element={<HomePage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </QueryClientProvider>
   )
 }
 
